@@ -35,10 +35,17 @@ con una estructura de datos preparada para generar indicadores en **Tableau**.
 .
 ├── README.md
 ├── CHANGELOG.md                       ← historial de versiones entregadas
-├── docs/                              ← documento del proyecto por secciones
-├── diagramas/casos-de-uso.puml        ← diagrama UML de casos de uso (PlantUML)
-├── entregables/                       ← versiones oficiales en PDF
-└── gestion/Bitacora_Equipo_GineSalud.docx ← bitácora del equipo
+├── docs/                              ← documento del proyecto por secciones (01 a 09)
+├── diagramas/
+│   ├── casos-de-uso.puml              ← casos de uso (PlantUML)
+│   ├── modelo-entidad-relacion.puml   ← modelo entidad-relación (PlantUML)
+│   ├── img/                           ← casos de uso TO-BE, secuencia, actividades y ER
+│   └── mockups/                       ← mockups de los 3 módulos principales
+├── entregables/                       ← versión oficial vigente en PDF (v2.0)
+└── gestion/
+    ├── Bitacora_Equipo_GineSalud.docx ← bitácora del equipo
+    ├── jira/                          ← capturas del backlog por sprint
+    └── rfc/RFC-GIN-001.md             ← solicitud de cambio
 ```
 
 ## Historias de usuario
@@ -58,12 +65,30 @@ con una estructura de datos preparada para generar indicadores en **Tableau**.
 
 Detalle completo en [`docs/05-historias-usuario.md`](docs/05-historias-usuario.md).
 
+## Contenido del documento
+
+| Sección | Archivo |
+|---|---|
+| Introducción, objetivo, justificación y alcance | [`docs/01-introduccion.md`](docs/01-introduccion.md) |
+| Contexto de la organización | [`docs/02-contexto-organizacion.md`](docs/02-contexto-organizacion.md) |
+| Análisis de situación (AS-IS / TO-BE) | [`docs/03-analisis-situacion.md`](docs/03-analisis-situacion.md) |
+| Requerimientos funcionales y no funcionales | [`docs/04-requerimientos.md`](docs/04-requerimientos.md) |
+| Historias de usuario | [`docs/05-historias-usuario.md`](docs/05-historias-usuario.md) |
+| Referencias | [`docs/06-referencias.md`](docs/06-referencias.md) |
+| Seguridad y mantenimiento | [`docs/07-seguridad-mantenimiento.md`](docs/07-seguridad-mantenimiento.md) |
+| Planificación y estimación | [`docs/08-planificacion-estimacion.md`](docs/08-planificacion-estimacion.md) |
+| Diseño: diagramas, mockups y modelo ER | [`docs/09-diseno.md`](docs/09-diseno.md) |
+| Solicitud de cambio | [`gestion/rfc/RFC-GIN-001.md`](gestion/rfc/RFC-GIN-001.md) |
+
 ## Gestión del proyecto
 
-- **Metodología:** SCRUM, con estimación por Planning Poker y PERT.
+- **Metodología:** SCRUM, con estimación por Planning Poker (42 pts) y PERT (39 días).
+- **Sprints:** Sprint 1 → HU-01, HU-02, HU-03, HU-07 (21 pts) · Sprint 2 → HU-04, HU-05, HU-06 (21 pts).
 - **Tablero Kanban:** <https://github.com/users/josv-sys/projects/1>
+- **Backlog en Jira:** <https://fiorellalikesthedoors.atlassian.net/jira/software/projects/GIN/boards/34>
 - **Bitácora:** [`gestion/Bitacora_Equipo_GineSalud.docx`](gestion/Bitacora_Equipo_GineSalud.docx)
-- **Versiones:** [`CHANGELOG.md`](CHANGELOG.md) y tags de Git (`v1.0`, …).
+- **Versiones:** [`CHANGELOG.md`](CHANGELOG.md) y tags de Git (`v1.0`, `v1.1`, `v2.0`) publicados en *Releases*.
+- **Entregable vigente:** [`entregables/Proyecto_Analisis_Sistemas_II_v2.0.pdf`](entregables/Proyecto_Analisis_Sistemas_II_v2.0.pdf)
 
 ## Normativa considerada
 

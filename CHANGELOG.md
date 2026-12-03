@@ -5,11 +5,33 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 
-### Pendiente (comprometido en el alcance)
-- Mockups funcionales de las pantallas principales.
-- Modelo entidad-relación.
-- Estimaciones con Planning Poker y PERT.
-- Priorización del backlog y planificación de sprints.
+_Sin cambios pendientes._
+
+## [2.0] — 2026-12-03
+
+Segunda entrega: planificación, estimación, diseño y gestión de cambios.
+
+### Agregado
+- Seguridad y mantenimiento del sistema (`docs/07-seguridad-mantenimiento.md`).
+- Roles Scrum, Planning Poker (42 pts), PERT (39 días), velocity (22,25 pts/sprint) y
+  planificación de 2 sprints (`docs/08-planificacion-estimacion.md`).
+- Backlog priorizado en Jira con capturas de los sprints (`gestion/jira/`).
+- Diagramas actualizados: casos de uso TO-BE, secuencia y actividades (`diagramas/img/`).
+- Mockups funcionales de los 3 módulos principales (`diagramas/mockups/`).
+- Modelo entidad-relación con diccionario de datos (`docs/09-diseno.md`,
+  `diagramas/modelo-entidad-relacion.puml`).
+- Solicitud de cambio RFC-GIN-001 (`gestion/rfc/RFC-GIN-001.md`).
+- Bitácora de la segunda entrega en el Apéndice de evidencia.
+- Documento oficial: `entregables/Proyecto_Analisis_Sistemas_II_v2.0.pdf`.
+
+### Cambiado
+- Apéndice de evidencia: secciones de Repositorio y Tablero Kanban redactadas con la
+  estructura del repositorio, versiones etiquetadas, columnas, hitos y sprints.
+- Tablero Kanban: tareas de la entrega 2 cerradas; campos `Sprint` y `Story points`
+  en HU-01 a HU-07; hitos *Entrega 1* y *Entrega 2*.
+
+### Retirado
+- `entregables/Proyecto_Analisis_Sistemas_II_v1.1.pdf` (disponible en el tag `v1.1`).
 
 ## [1.1] — 2026-10-29
 
@@ -18,7 +40,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Agregado
 - Bitácora del equipo en el Apéndice de evidencia.
-- Documento oficial: `entregables/Proyecto_Analisis_Sistemas_II_v1.1.pdf`.
+- Documento oficial: `entregables/Proyecto_Analisis_Sistemas_II_v1.1.pdf` (disponible en el tag `v1.1`).
 
 ## [1.0] — 2026-10-29
 
