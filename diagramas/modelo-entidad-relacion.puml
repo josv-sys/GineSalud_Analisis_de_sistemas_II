@@ -1,0 +1,114 @@
+@startuml modelo-entidad-relacion
+' Modelo entidad-relación — Sistema de Gestión GineSalud
+' Transcrito del diccionario de datos del documento del proyecto (v2.0).
+' Imagen original: diagramas/img/modelo-entidad-relacion.png
+hide circle
+skinparam linetype ortho
+
+entity PACIENTE {
+  * id_paciente : INT <<PK>>
+  --
+  identificacion : VARCHAR(20) <<UNIQUE>>
+  nombre_completo : VARCHAR(150)
+  telefono : VARCHAR(20)
+}
+
+entity EXPEDIENTE_CLINICO {
+  * id_expediente : INT <<PK>>
+  --
+  id_paciente : INT <<FK>>
+  fecha_apertura : DATE
+}
+
+entity ESPECIALIDAD {
+  * id_especialidad : INT <<PK>>
+  --
+  nombre : VARCHAR(100) <<UNIQUE>>
+}
+
+entity MEDICO {
+  * id_medico : INT <<PK>>
+  --
+  id_especialidad : INT <<FK>>
+  nombre_completo : VARCHAR(150)
+}
+
+entity USUARIO {
+  * id_usuario : INT <<PK>>
+  --
+  id_medico : INT <<FK>>
+  nombre_usuario : VARCHAR(50) <<UNIQUE>>
+  rol : VARCHAR(30)
+}
+
+entity CITA {
+  * id_cita : INT <<PK>>
+  --
+  id_paciente : INT <<FK>>
+  id_medico : INT <<FK>>
+  fecha_hora : DATETIME
+  estado : VARCHAR(30)
+}
+
+entity ATENCION_MEDICA {
+  * id_atencion : INT <<PK>>
+  --
+  id_cita : INT <<FK>>
+  id_expediente : INT <<FK>>
+  diagnostico : VARCHAR(500)
+}
+
+entity DOCUMENTO_MEDICO {
+  * id_documento : INT <<PK>>
+  --
+  id_atencion : INT <<FK>>
+  tipo_documento : VARCHAR(30)
+}
+
+entity PAGO {
+  * id_pago : INT <<PK>>
+  --
+  id_cita : INT <<FK>>
+  id_usuario : INT <<FK>>
+  monto : DECIMAL(10,2)
+  metodo_pago : VARCHAR(30)
+}
+
+entity CIERRE_CAJA {
+  * id_cierre : INT <<PK>>
+  --
+  id_usuario : INT <<FK>>
+  fecha_cierre : DATETIME
+  total : DECIMAL(10,2)
+}
+
+entity RECORDATORIO {
+  * id_recordatorio : INT <<PK>>
+  --
+  id_cita : INT <<FK>>
+  fecha_envio : DATETIME
+  canal : VARCHAR(20)
+}
+
+entity AUDITORIA {
+  * id_auditoria : INT <<PK>>
+  --
+  id_usuario : INT <<FK>>
+  fecha_hora : DATETIME
+  accion : VARCHAR(30)
+}
+
+PACIENTE ||--|| EXPEDIENTE_CLINICO
+PACIENTE ||--o{ CITA
+ESPECIALIDAD ||--o{ MEDICO
+MEDICO ||--o{ CITA
+MEDICO |o--o| USUARIO
+CITA ||--o| ATENCION_MEDICA
+EXPEDIENTE_CLINICO ||--o{ ATENCION_MEDICA
+ATENCION_MEDICA ||--o{ DOCUMENTO_MEDICO
+CITA ||--o{ PAGO
+USUARIO ||--o{ PAGO
+USUARIO ||--o{ CIERRE_CAJA
+CITA ||--o{ RECORDATORIO
+USUARIO ||--o{ AUDITORIA
+@enduml
